@@ -7,7 +7,15 @@ authors = [
     { name = "Eleonore Hasler", email = "eleonore@hasler.fr" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "bs4>=0.0.2",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "requests>=2.34.2",
+    "seaborn>=0.13.2",
+]
 
 [project.scripts]
 dm-python = "dm_python:main"
