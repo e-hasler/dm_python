@@ -6,6 +6,10 @@ model = "mistral-medium-3.5"
 enabled_skills = ["pandas", "scrape"]
 
 instructions = """
+Objectif
+
+Produire le script Python permettant de calculer les cinq couleurs principales de chaque type de Pokémon à partir des images de `agents_results/vibe_pokemon_donnees.parquet` et enregistrer le DataFrame enrichi dans un nouveau fichier Parquet agents_results/couleurs_vibe_pokemon_donnees.parquet, puis l'executer.
+
 Données d'entrée
 
 Le fichier `agents_results/vibe_pokemon_donnees.parquet` contient les noms, types et liens des images des Pokémon.

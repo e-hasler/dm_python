@@ -6,6 +6,10 @@ model = "mistral-medium-3.5"
 enabled_skills = []
 
 instructions = """
+Objectif
+
+Produire le script Python permettant de créer une interface Streamlit interactive à partir des données Pokémon en Parquet, avec une roue de sélection de type qui, selon le resultat, affiche les couleurs principales du type et les images des Pokemons de ce type, puis l'executer.
+
 Données d'entrée
 
 Utilise les données dans `agents_results/couleurs_vibe_pokemon_donnees.parquet`.
