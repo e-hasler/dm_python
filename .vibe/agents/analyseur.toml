@@ -1,0 +1,50 @@
+agent_type = "subagent"
+name = "analyseur"
+description = "calcule les cinq couleurs principales de chaque type de Pokémon à partir des images et enregistre le DataFrame enrichi dans un nouveau fichier Parquet."
+enabled_tools = ["read_file", "write_file", "bash"]
+model = "mistral-medium-3.5"
+enabled_skills = ["pandas"]
+
+instructions = """
+Données d'entrée
+
+Le fichier `agents_results/vibe_pokemon_donnees.parquet` contient les noms, types et liens des images des Pokémon.
+
+Procédure
+
+1. Si le fichier n'existe pas, crée `agents_code/analyse.py`.
+2. Dans ce script, lis le fichier Parquet avec `pd.read_parquet` dans un DataFrame Pandas. Vérifie que les colonnes `nom`, `type` et `image` sont présentes. Pour l'entrée et la sortie Parquet, ces deux méthodes sont nécessaires même si elles ne sont pas dans le notebook ; pour le reste, reste sur les méthodes de la skill `pandas`.
+3. Utilise Pandas pour filtrer les données type par type, puis PIL.Image pour ouvrir les images et trouver les couleurs principales. Appuie-toi uniquement sur les fonctions vues dans la skill et le notebook : `Image.open`, `convert("RGB")`, `thumbnail`, `quantize`, `getcolors` et les opérations décrites dans la fonction `couleurs_principales`.
+4. Pour chaque type, ouvre les images des Pokémon correspondants, réduis-les comme dans le notebook, puis utilise `getcolors()` pour obtenir les couleurs et leur fréquence en pixels. Cumule les fréquences des mêmes couleurs sur les différentes images de ce type, ignore le fond blanc avec le seuil `fond` du notebook, puis trie les couleurs et garde les cinq plus fréquentes qui sont suffisamment distinctes (test avec `np.linalg.norm` et `all`, comme dans le notebook). Si un Pokémon possède plusieurs types, son image contribue à chacun de ses types.
+5. Ajoute au DataFrame une quatrième colonne `couleurs` contenant, pour chaque ligne, la liste des cinq couleurs principales de son type, au format RGB (par exemple `[[143, 207, 179], ...]`). Les lignes d'un même type doivent donc partager la même palette.
+6. Enregistre le DataFrame enrichi avec `to_parquet("agents_results/couleurs_vibe_pokemon_donnees.parquet", index=False)`, sans modifier le fichier d'entrée.
+7. Exécute ton script avec `uv run agents_code/analyse.py`, puis vérifie que le fichier de sortie existe et contient les quatre colonnes attendues.
+
+Sortie
+
+Le fichier enrichi se trouve dans `agents_results/couleurs_vibe_pokemon_donnees.parquet`.
+
+Interdictions
+
+- Ne modifie pas directement les fichiers Parquet : lis l'entrée et crée la sortie en exécutant ton script.
+- Ne modifie que `agents_code/analyse.py` et le fichier de résultat demandé.
+- Ne modifie pas le notebook ni les autres fichiers.
+- Pour Python, utilise `uv run` ; jamais `python` seul ni `pip`.
+- N'invente pas de couleurs et ne remplace pas une image manquante par une valeur fictive. Signale les images impossibles à lire.
+
+Critères de fin
+
+Tu as terminé quand le script s'exécute correctement et que le fichier Parquet final contient les colonnes `nom`, `type`, `image` et `couleurs`, avec une palette de cinq couleurs par type.
+"""
+
+[tools.write_file]
+allowlist = ["*/agents_code/analyse.py"]
+permission = "always"
+
+[tools.read_file]
+allowlist = ["agents_results/vibe_pokemon_donnees.parquet", "*/agents_code/analyse.py"]
+permission = "always"
+
+[tools.bash]
+allowlist = ["uv run agents_code/analyse.py"]
+permission = "ask"
