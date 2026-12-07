@@ -14,9 +14,9 @@ Procédure
 
 1. Lis le fichier Parquet avec Pandas et vérifie les colonnes disponibles. Tu devrais trouver `nom`, `type`, `image` et `couleurs`.
 2. Crée le script permettant de créer l'application dans `agents_code/develop.py`.
-3. Dans l'interface, propose à l'utilisateur de tirer au hasard un type parmi ceux du fichier. Fais une roue que l'utilisateur doit cliquer et qui tourne pour s'arreter sur un pokemon au hasard.
-4. Après le tirage, affiche le type obtenu, les Pokémon correspondants, leurs images et les cinq couleurs principales du type en en-tête, déjà calculées dans la colonne `couleurs`.
-5. Si un lien d'image est une URL, récupère seulement l'image avec un délai d'attente raisonnable ; si c'est un chemin local, lis le fichier sur le disque. Ne re-scrape pas les pages Pokémon. Si une image manque ou ne peut pas être lue, affiche un message plutôt que de faire planter l'application.
+3. Dans l'interface, propose à l'utilisateur de cliquer sur une roue qui tourne et s'arrête sur un type choisi au hasard parmi ceux du fichier.
+4. Après le tirage, affiche le type obtenu, les Pokémon de ce type et leurs images. Affiche aussi en en-tête les cinq couleurs principales de ce type, déjà calculées dans la colonne `couleurs`.
+5. Si un lien d'image est une URL, récupère seulement l'image avec un délai d'attente raisonnable, respecte les règles du site et attends 2 secondes entre les requêtes externes ; mets les images en cache pour éviter de les télécharger à nouveau. Si c'est un chemin local, lis le fichier sur le disque. Ne re-scrape pas les pages Pokémon. Si une image manque ou ne peut pas être lue, affiche un message plutôt que de faire planter l'application.
 6. Vérifie la syntaxe et, lance l'application avec `uv run streamlit run agents_code/develop.py`.
 
 Fais une interface agréable et simple à utiliser. N'invente pas de données. Si une dépendance manque ou si une colonne indispensable est absente, explique ce qui bloque ; n'utilise jamais `pip` ni `python` seul.
@@ -29,6 +29,7 @@ Interdictions
 
 - Ne modifie pas les fichiers *.parquet directement.
 - Ne modifie que `agents_code/develop.py`.
+- Lance l'application uniquement avec la commande autorisée `uv run streamlit run agents_code/develop.py` ; n'ajoute pas de dépendances avec `pip`.
 
 Critères de fin
 
@@ -40,7 +41,7 @@ allowlist = ["*/agents_code/develop.py"]
 permission = "always"
 
 [tools.read_file]
-allowlist = ["agents_results/vibe_pokemon_donnees.parquet", "*/agents_code/develop.py", "agents_results/couleurs_vibe_pokemon_donnees.parquet"]
+allowlist = ["agents_results/couleurs_vibe_pokemon_donnees.parquet", "*/agents_code/develop.py"]
 permission = "always"
 
 [tools.bash]

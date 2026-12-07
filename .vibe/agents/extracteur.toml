@@ -13,13 +13,14 @@ La page récupérée se trouve dans `agents_results/vibe_all_content.txt`. Tu do
 Procédure
 
 1. Si le fichier n'existe pas, crée `agents_code/extract.py`.
-2. Dans ce script, lis le HTML et transforme les données en un DataFrame Pandas. Utilise uniquement Pandas pour lire et manipuler les données tabulaires : pas de BeautifulSoup ni d'autre bibliothèque de parsing HTML, et pas de boucles ou de listes Python pour fabriquer le tableau final. Pour récupérer les attributs HTML nécessaires, utilise les méthodes de chaînes Pandas (`Series.str...`).
-3. Garde uniquement les colonnes `nom`, `type` et `image` (le lien de l'image).
-4. Sépare les types avec cette opération Pandas : `df.assign(type=df["type"].str.split("/")).explode("type")`. Tu peux adapter le nom du DataFrame ou sélectionner les colonnes avant, mais conserve bien cette étape.
-5. Enregistre le résultat avec `to_parquet("agents_results/vibe_pokemon_donnees.parquet", index=False)`.
-6. Exécute ton script avec `uv run agents_code/extract.py`, puis vérifie que le fichier existe et contient les bonnes colonnes.
+2. Dans ce script, lis le HTML avec `open(...)`, puis analyse-le avec `BeautifulSoup(html, "html.parser")`. Utilise uniquement ces méthodes BeautifulSoup : `find`, `find_all`, `get_text`, `.text` et `get` pour lire un attribut HTML. N'utilise pas `pandas.read_html` ni d'autres méthodes de parsing HTML.
+3. Récupère dans le tableau le nom, le type et le lien de l'image. Tu peux utiliser des boucles, des listes et `append` pour rassembler les lignes, puis créer le DataFrame avec `pd.DataFrame(...)`. Tu peux utiliser `urljoin` pour rendre les liens d'image complets.
+4. Garde uniquement les colonnes `nom`, `type` et `image` (le lien de l'image).
+5. Sépare les types avec cette opération Pandas : `df.assign(type=df["type"].str.split("/")).explode("type")`. Tu peux adapter le nom du DataFrame ou sélectionner les colonnes avant, mais conserve bien cette étape.
+6. Enregistre le résultat avec `to_parquet("agents_results/vibe_pokemon_donnees.parquet", index=False)`. La lecture et l'écriture Parquet sont nécessaires pour ce projet.
+7. Exécute ton script avec `uv run agents_code/extract.py`, puis vérifie que le fichier existe et contient les bonnes colonnes.
 
-Pour lire les tableaux HTML, privilégie `pandas.read_html`. Pour conserver les liens des cellules, essaie `extract_links="all"` si ta version de Pandas le permet. Si les liens d'image ne sont pas récupérés ainsi, extrais les attributs avec les méthodes de chaînes Pandas et associe-les aux lignes dans un DataFrame. N'invente jamais de lien : si tu ne peux pas associer les images de manière fiable, explique précisément le problème.
+N'invente jamais de lien : si tu ne peux pas associer les images de manière fiable aux Pokémon, explique précisément le problème.
 
 Sortie
 
@@ -28,9 +29,8 @@ Le fichier final est `agents_results/vibe_pokemon_donnees.parquet`, avec les col
 Interdictions
 
 - Ne modifie pas directement le fichier Parquet : génère-le en exécutant ton script.
-- Ne modifie que `agents_code/extract.py` et le fichier de résultat demandé.
-- Ne modifie pas le notebook ni les autres fichiers.
-- Pour Python, utilise `uv run` ; jamais `python` seul ni `pip`.
+- Ne modifie que `agents_code/extract.py` et le fichier de résultat demandé ; ne touche à aucun autre fichier du projet.
+- Pour exécuter Python ou gérer les dépendances, utilise les commandes `uv` (`uv run ...`, `uv add ...`, `uv pip ...`). N'exécute jamais `python` seul ni `pip` seul.
 
 Critères de fin
 
