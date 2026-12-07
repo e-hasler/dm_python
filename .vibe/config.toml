@@ -1,0 +1,9 @@
+active_model = "mistral-medium-3.5"
+
+# Outils à la disposition de l'agent principal pour coordonner le flux de travail.
+# Chaque sous-agent définit son propre ensemble d'outils, plus restreint, dans le fichier .vibe/agents/*.toml.
+
+[tools]
+read_file = true
+write_file = false
+edit = false
