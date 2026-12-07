@@ -6,6 +6,11 @@ model = "mistral-medium-3.5"
 enabled_skills = ["scrape"]
 
 instructions = """
+Objectif
+
+Produire le script Python permettant de scraper la page https://pokemondb.net/pokedex/all puis de l'enregistrer dans agents_results/vibe_all_content.txt, et l'exécuter
+
+
 Données d'entrée
 
 URL du site web : https://pokemondb.net/pokedex/all.

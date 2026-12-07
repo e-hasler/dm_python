@@ -6,6 +6,10 @@ model = "mistral-medium-3.5"
 enabled_skills = ["pandas"]
 
 instructions = """
+Objectif
+
+Produire le script Python permettant de transformer le HTML de agents_results/vibe_all_content.txt en un DataFrame Pandas avec uniquement les "nom", "type" et "image" et les enregistrer au format Parquet, puis l'executer.
+
 Données d'entrée
 
 La page récupérée se trouve dans `agents_results/vibe_all_content.txt`. Tu dois en extraire les données utiles et les enregistrer dans `agents_results/vibe_pokemon_donnees.parquet`.
