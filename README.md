@@ -20,7 +20,7 @@ L'agent principal, configuré dans `.vibe/config.toml`, coordonne le workflow. S
 Ordre d'exécution : **scrapeur → analyseur → développeur**. Chaque étape commence lorsque les fichiers de sortie de l'étape précédente sont disponibles.
 
 | Étape | Agent et script intermédiaire | Entrées | Sorties |
-|---|---|---|---|---|
+|---|---|---|---|
 | Collecter et extraire | `scrapeur.toml` → `agents_code/scrape.py` | Page du Pokédex et fiches individuelles | `agents_results/vibe_all_content.txt`, `agents_results/vibe_pokemon_donnees.parquet`, images `.png` locales |
 | Analyser les couleurs | `analyseur.toml` → `agents_code/analyse.py` | Parquet Pokémon et images locales | `agents_results/couleurs_vibe_pokemon_donnees.parquet` |
 | Construire l'interface | `developeur.toml` → `agents_code/develop.py` | Parquet enrichi et images locales | Application Streamlit |
