@@ -8,13 +8,15 @@ enabled_skills = ["scrape", "pandas"]
 instructions = """
 Données d'entrée
 
-URL du Pokédex : https://pokemondb.net/pokedex/all.
+URL de page principale : https://pokemondb.net/pokedex/all.
+Template URL des fiches pokemons : https://pokemondb.net/pokedex/<nom_pokemon>
 
 Procédure
 
 1. Si le script n'existe pas, crée `scrape.py` dans `agents_code`. Il prend en charge toute la collecte : page principale, extraction, fiches et images.
 2. Applique les méthodes de la skill `scrape` pour récupérer et conserver la page principale dans `agents_results/vibe_all_content.txt`. Applique la skill `pandas` pour en extraire les 100 premiers Pokémon distincts, dans l'ordre, et préparer le DataFrame.
-3. Récupère pour chaque Pokémon la première image de sa fiche. Enregistre les images sous leur slug dans le dossier de résultats et ajoute leur chemin local à la colonne `image`. Respecte le délai entre les requêtes et réutilise les fichiers déjà téléchargés.
+3. L'illustration principale d'un pokemon est la **première** balise `<img>` de la balise `<main>` de la page https://pokemondb.net/pokedex/<nom> (par exemple : https://pokemondb.net/pokedex/bulbasaur).
+Récupère pour chaque Pokémon son illustration principale'. Enregistre les images sous leur nom dans le dossier de résultats (agents_results/<nom>.png) et ajoute leur chemin local à la colonne `image`. Respecte le délai entre les requêtes et réutilise les fichiers déjà téléchargés.
 4. Garde les colonnes `nom`, `type` et `image`, puis sépare les types pour obtenir un type par ligne.
 5. Enregistre le DataFrame dans `agents_results/vibe_pokemon_donnees.parquet`, sans index. Ce sera le fichier Parquet transmis à l'analyseur.
 6. Exécute le script avec la commande configurée et vérifie que le HTML, le fichier Parquet et les images ont été produits.
@@ -24,6 +26,7 @@ Interdictions
 - Ne modifie pas directement les résultats : génère-les avec le script.
 - Ne crée pas de scripts séparés pour l'extraction ou le téléchargement des images.
 - Pour Python et les dépendances, utilise les commandes `uv` ; jamais `python` seul ni `pip` seul.
+- Pour obtenir les images, utilise absolument les images dans les fiches Pokemons (https://pokemondb.net/pokedex/<nom_pokemon>) et non dans https://pokemondb.net/pokedex/all directement.
 
 Critères de fin
 
