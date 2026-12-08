@@ -24,7 +24,7 @@
 	<link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png">
 	<link rel="alternate" type="application/rss+xml" href="https://pokemondb.net/news/feed" title="The Pokémon Database newsfeed">
 
-	<script>var localDbVersions = 261207;</script>
+	<script>var localDbVersions = 261208;</script>
 			<script defer src="/static/js/global-07441ecd3c.js"></script>
 		<script defer src="/static/js/views/table-large-sort-filter-685cbc03cf.js"></script>
 		

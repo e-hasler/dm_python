@@ -20,6 +20,7 @@ Utilise ces fonctions pour la collecte web. Respecte `robots.txt`, l'identificat
 | Trouver plusieurs éléments correspondants | `soup.find_all(...)` |
 | Lire le texte d'un élément | `element.get_text()` ou `element.text` |
 | Lire un attribut HTML | `element.get("src")` ou `element["href"]` |
+| Garder séparés les types représentés par plusieurs liens dans une cellule | `type_names = [a.get_text(strip=True) for a in type_cell.find_all("a")]`, puis `"/".join(type_names)` |
 | Construire une URL absolue depuis un lien relatif | `urljoin(base_url, lien)` |
 | Attendre entre deux requêtes | `time.sleep(2)` |
 | Télécharger une image dans un fichier local | `request.urlretrieve(url, chemin)` |

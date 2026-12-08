@@ -37,6 +37,8 @@ REQUEST_DELAY = 2
 
 def fetch_page(url):
     """Récupère le contenu d'une page web."""
+    # Pokémon Database demande un délai minimal de deux secondes entre les requêtes.
+    time.sleep(REQUEST_DELAY)
     headers = {"User-Agent": USER_AGENT}
     try:
         response = requests.get(url, headers=headers, timeout=10)
@@ -89,7 +91,14 @@ def get_pokemon_type_and_image(pokemon_name):
     if type_element:
         type_td = type_element.find_next_sibling("td")
         if type_td:
-            type_text = type_td.get_text(strip=True)
+            # Les noms des types sont des liens adjacents : get_text(strip=True)
+            # sur toute la cellule les concatène (ex. « GrassPoison »).
+            type_names = []
+            for type_link in type_td.find_all("a"):
+                type_name = type_link.get_text(strip=True)
+                if type_name:
+                    type_names.append(type_name)
+            type_text = "/".join(type_names)
         else:
             type_text = ""
     else:
@@ -116,6 +125,8 @@ def download_image(url, save_path):
         return True
     
     try:
+        # Le téléchargement d'une image est aussi une requête au site.
+        time.sleep(REQUEST_DELAY)
         # Configurer l'User-Agent pour le téléchargement
         opener = urlrequest.build_opener()
         opener.addheaders = [("User-Agent", USER_AGENT)]
@@ -154,10 +165,6 @@ def main():
     
     for i, pokemon_name in enumerate(pokemon_list):
         print(f"Traitement du Pokémon {i+1}/100: {pokemon_name}")
-        
-        # Attendre entre les requêtes
-        if i > 0:
-            time.sleep(REQUEST_DELAY)
         
         # Récupérer le type et l'URL de l'image
         type_text, img_url = get_pokemon_type_and_image(pokemon_name)

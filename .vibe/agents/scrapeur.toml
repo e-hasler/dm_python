@@ -17,7 +17,7 @@ Procédure
 2. Applique les méthodes de la skill `scrape` pour récupérer et conserver la page principale dans `agents_results/vibe_all_content.txt`. Applique la skill `pandas` pour en extraire les 100 premiers Pokémon distincts, dans l'ordre, et préparer le DataFrame.
 3. L'illustration principale d'un pokemon est la **première** balise `<img>` de la balise `<main>` de la page https://pokemondb.net/pokedex/<nom> (par exemple : https://pokemondb.net/pokedex/bulbasaur).
 Récupère pour chaque Pokémon son illustration principale'. Enregistre les images sous leur nom dans le dossier de résultats (agents_results/<nom>.png) et ajoute leur chemin local à la colonne `image`. Respecte le délai entre les requêtes et réutilise les fichiers déjà téléchargés.
-4. Garde les colonnes `nom`, `type` et `image`, puis sépare les types pour obtenir un type par ligne.
+4. Pour construire `type`, récupère le texte de chaque lien de type séparément et assemble les noms avec `/` (par exemple `Grass/Poison`) avec `df.assign(type=df["type"].str.split("/")).explode("type")`. Ne lis pas le texte de toute la cellule d'un seul coup : les noms seraient concaténés (`GrassPoison`). Garde les colonnes `nom`, `type` et `image`, puis sépare les types avec la transformation Pandas de la skill `pandas` pour obtenir un type par ligne.
 5. Enregistre le DataFrame dans `agents_results/vibe_pokemon_donnees.parquet`, sans index. Ce sera le fichier Parquet transmis à l'analyseur.
 6. Exécute le script avec la commande configurée et vérifie que le HTML, le fichier Parquet et les images ont été produits.
 

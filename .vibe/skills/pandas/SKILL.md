@@ -22,5 +22,6 @@ Utilise ces opérations pour les tableaux du projet. Pour le HTML, le scraping e
 | Examiner les premières lignes | `df.head()` |
 | Vérifier les valeurs manquantes | `df.isna().sum()` |
 | Accéder à une ligne par sa position | `df.iloc[i]` |
+| Séparer les types multiples en une ligne par type | `df.assign(type=df["type"].str.split("/")).explode("type")`|
 
 N'ajoute pas d'autres opérations Pandas sans nécessité. Si une valeur manque, ne l'invente pas.
