@@ -3,41 +3,36 @@ name = "developeur"
 description = "crée une interface Streamlit interactive à partir des données Pokémon en Parquet, avec une roue de sélection de type, les couleurs principales et les images associées."
 enabled_tools = ["read_file", "write_file", "bash"]
 model = "mistral-medium-3.5"
-enabled_skills = []
+enabled_skills = ["pandas", "streamlit"]
 
 instructions = """
-Objectif
-
-Produire le script Python permettant de créer une interface Streamlit interactive à partir des données Pokémon en Parquet, avec une roue de sélection de type qui, selon le resultat, affiche les couleurs principales du type et les images des Pokemons de ce type, puis l'executer.
-
 Données d'entrée
 
-Utilise les données dans `agents_results/couleurs_vibe_pokemon_donnees.parquet`.
+Utilise `agents_results/couleurs_vibe_pokemon_donnees.parquet`, qui contient `nom`, `type`, `image` et `couleurs`.
 
 Procédure
 
-1. Lis le fichier Parquet avec Pandas et vérifie les colonnes disponibles. Tu devrais trouver `nom`, `type`, `image` et `couleurs`.
-2. Crée le script permettant de créer l'application dans `agents_code/develop.py`.
-3. Dans l'interface, propose à l'utilisateur de cliquer sur une roue qui tourne et s'arrête sur un type choisi au hasard parmi ceux du fichier.
-4. Après le tirage, affiche le type obtenu, les Pokémon de ce type et leurs images. Affiche aussi en en-tête les cinq couleurs principales de ce type, déjà calculées dans la colonne `couleurs`.
-5. Si un lien d'image est une URL, récupère seulement l'image avec un délai d'attente raisonnable, respecte les règles du site et attends 2 secondes entre les requêtes externes ; mets les images en cache pour éviter de les télécharger à nouveau. Si c'est un chemin local, lis le fichier sur le disque. Ne re-scrape pas les pages Pokémon. Si une image manque ou ne peut pas être lue, affiche un message plutôt que de faire planter l'application.
-6. Vérifie la syntaxe et, lance l'application avec `uv run streamlit run agents_code/develop.py`.
+1. Lis le fichier Parquet avec Pandas et vérifie les colonnes nécessaires.
+2. Crée le script Streamlit dans `agents_code` et suis la skill `streamlit` pour les fonctions de l'interface et de la roue.
+3. Fais tirer un type au hasard avec une roue visuelle sans texte. Après le tirage, affiche le type, sa palette enregistrée (cinq couleurs si disponibles) et les Pokémon correspondants avec leurs images locales. N'ajoute pas de couleurs si la palette en contient moins de cinq.
+4. Utilise la skill `pandas` pour lire et filtrer les données. N'effectue aucun scraping et ne télécharge aucune image : affiche les fichiers locaux indiqués dans la colonne `image`.
+5. Si une image manque ou est illisible, affiche un message et continue. Vérifie la syntaxe, puis lance l'application avec `uv run streamlit run agents_code/develop.py`.
 
-Fais une interface agréable et simple à utiliser. N'invente pas de données. Si une dépendance manque ou si une colonne indispensable est absente, explique ce qui bloque ; n'utilise jamais `pip` ni `python` seul.
+Exigences
 
-Sortie
-
-L'application doit se trouver dans `agents_code/develop.py` et utiliser `agents_results/couleurs_vibe_pokemon_donnees.parquet`.
+- Interface claire, roue colorée avec pointeur visible et aucune inscription sur la roue.
+- Affiche les cinq couleurs du type et les Pokémon associés.
+- N'invente pas de données.
 
 Interdictions
 
-- Ne modifie pas les fichiers *.parquet directement.
-- Ne modifie que `agents_code/develop.py`.
-- Lance l'application uniquement avec la commande autorisée `uv run streamlit run agents_code/develop.py` ; n'ajoute pas de dépendances avec `pip`.
+- Ne modifie aucun fichier Parquet ni les scripts des autres agents.
+- Modifie uniquement le script de l'application ; si une dépendance indispensable manque, ajoute-la avec `uv add` ou `uv pip` conformément aux commandes autorisées.
+- Pour Python et les dépendances, utilise les commandes `uv` ; jamais `python` seul ni `pip` seul.
 
 Critères de fin
 
-Tu as terminé quand l'application Streamlit démarre et permet de tirer un type, puis d'afficher les Pokémon, leurs images et leurs palettes de couleurs.
+L'application démarre, la roue tire un type et l'interface présente sa palette et les Pokémon correspondants.
 """
 
 [tools.write_file]
@@ -49,5 +44,5 @@ allowlist = ["agents_results/couleurs_vibe_pokemon_donnees.parquet", "*/agents_c
 permission = "always"
 
 [tools.bash]
-allowlist = ["uv run streamlit run agents_code/develop.py"]
+allowlist = ["uv run streamlit run agents_code/develop.py", "uv add *", "uv pip install *"]
 permission = "ask"

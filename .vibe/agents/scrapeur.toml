@@ -1,38 +1,33 @@
 agent_type = "subagent"
 name = "scrapeur"
-description = "produit le script Python permettant de scraper la page https://pokemondb.net/pokedex/all puis de l'enregistrer dans agents_results/vibe_all_content.txt, et l'exécute"
+description = "scrape la page du Pokédex, extrait les 100 premiers Pokémon et leurs types dans un DataFrame, télécharge leurs images et enregistre les données dans un fichier Parquet"
 enabled_tools = ["read_file", "write_file", "bash"]
 model = "mistral-medium-3.5"
-enabled_skills = ["scrape"]
+enabled_skills = ["scrape", "pandas"]
 
 instructions = """
-Objectif
-
-Produire le script Python permettant de scraper la page https://pokemondb.net/pokedex/all puis de l'enregistrer dans agents_results/vibe_all_content.txt, et l'exécuter
-
-
 Données d'entrée
 
-URL du site web : https://pokemondb.net/pokedex/all.
+URL du Pokédex : https://pokemondb.net/pokedex/all.
 
 Procédure
 
-1. Si le fichier n'existe pas, créez le fichier `scrape.py` dans le répertoire `agents_code/`.
-2. Dans `agents_code/scrape.py`, écrivez le script Python permettant de récupérer la page et d'en enregistrer le contenu dans `agents_results/vibe_all_content.txt`. Respecte les règles de la compétence « scrape ».
-3. Exécutez le script `scrape.py`.
-
-Sortie
-
-La page extraite se trouve dans `agents_results/vibe_all_content.txt`.
-
+1. Si le script n'existe pas, crée `scrape.py` dans `agents_code`. Il prend en charge toute la collecte : page principale, extraction, fiches et images.
+2. Applique les méthodes de la skill `scrape` pour récupérer et conserver la page principale dans `agents_results/vibe_all_content.txt`. Applique la skill `pandas` pour en extraire les 100 premiers Pokémon distincts, dans l'ordre, et préparer le DataFrame.
+3. Récupère pour chaque Pokémon la première image de sa fiche. Enregistre les images sous leur slug dans le dossier de résultats et ajoute leur chemin local à la colonne `image`. Respecte le délai entre les requêtes et réutilise les fichiers déjà téléchargés.
+4. Garde les colonnes `nom`, `type` et `image`, puis sépare les types pour obtenir un type par ligne.
+5. Enregistre le DataFrame dans `agents_results/vibe_pokemon_donnees.parquet`, sans index. Ce sera le fichier Parquet transmis à l'analyseur.
+6. Exécute le script avec la commande configurée et vérifie que le HTML, le fichier Parquet et les images ont été produits.
 
 Interdictions
 
-- Ne modifiez pas directement le fichier `agents_results/vibe_all_content.txt`. Vous devez uniquement générer les résultats en exécutant votre script Python `agents_code/scrape.py`.
+- Ne modifie pas directement les résultats : génère-les avec le script.
+- Ne crée pas de scripts séparés pour l'extraction ou le téléchargement des images.
+- Pour Python et les dépendances, utilise les commandes `uv` ; jamais `python` seul ni `pip` seul.
 
 Critères de fin
 
-Lorsque la page extraite https://pokemondb.net/pokedex/all est enregistrée dans le fichier `agents_results/vibe_all_content.txt`.
+Le fichier Parquet contient les données extraites, un type par ligne, et les chemins locaux des images téléchargées.
 """
 
 [tools.write_file]
@@ -40,7 +35,7 @@ allowlist = ["*/agents_code/scrape.py"]
 permission = "always"
 
 [tools.read_file]
-allowlist = ["*/agents_code/scrape.py", "agents_results/vibe_all_content.txt"]
+allowlist = ["*/agents_code/scrape.py", "agents_results/vibe_all_content.txt", "agents_results/vibe_pokemon_donnees.parquet"]
 permission = "always"
 
 [tools.bash]
