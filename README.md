@@ -4,37 +4,6 @@ Ce projet construit une application Streamlit à partir des données de [Pokémo
 
 Le travail est réparti entre des agents spécialisés. Chaque agent produit un **script Python intermédiaire** dans `agents_code/`, puis l'exécute. Les scripts effectuent les traitements déterministes et conservent les résultats sur disque : le modèle ne fait donc pas tout le scraping, l'extraction et l'analyse directement dans la conversation. Les fichiers Parquet servent de formats d'échange explicites entre les étapes.
 
-## Architecture et flux de données
-
-```mermaid
-flowchart LR
-	Web[Pokémon Database] --> Scrapeur
-	Scrapeur[Agent scrapeur<br/>scrape.py] --> HTML[HTML local]
-	Scrapeur --> Images[Images locales]
-	Scrapeur --> P1[Parquet Pokémon]
-	P1 --> Analyseur[Agent analyseur<br/>analyse.py]
-	Images --> Analyseur
-	Analyseur --> P2[Parquet enrichi avec couleurs]
-	P2 --> Dev[Agent développeur<br/>develop.py]
-	Images --> Dev
-	Dev --> App[Interface Streamlit]
-```
-
-Ordre d'exécution : **scrapeur → analyseur → développeur**. Chaque étape commence lorsque les fichiers de sortie de l'étape précédente sont disponibles.
-
-| Étape | Agent et script intermédiaire | Entrées | Sorties | Pourquoi cette étape existe |
-|---|---|---|---|---|
-| Collecter et extraire | `scrapeur.toml` → `agents_code/scrape.py` | Page du Pokédex et fiches individuelles | `agents_results/vibe_all_content.txt`, `agents_results/vibe_pokemon_donnees.parquet`, images `.png` locales | Isole les requêtes web, respecte le délai entre requêtes, conserve le HTML et transforme la sélection de Pokémon en données réutilisables. |
-| Analyser les couleurs | `analyseur.toml` → `agents_code/analyse.py` | Parquet Pokémon et images locales | `agents_results/couleurs_vibe_pokemon_donnees.parquet` | Calcule une palette par type à partir des pixels; permet de refaire l'analyse sans re-scraper le site. |
-| Construire l'interface | `developeur.toml` → `agents_code/develop.py` | Parquet enrichi et images locales | Application Streamlit | Sépare la présentation de la collecte et de l'analyse; l'application n'a pas besoin de re-télécharger les images. |
-
-### Fichiers de données attendus
-
-- `agents_results/vibe_all_content.txt` : copie locale du HTML de la page principale.
-- `agents_results/vibe_pokemon_donnees.parquet` : colonnes `nom`, `type`, `image`; `image` contient le chemin local. La sélection porte sur les 100 premiers Pokémon distincts, et les types multiples sont séparés pour obtenir une ligne par couple Pokémon-type.
-- `agents_results/<slug_pokemon>.png` : illustration principale téléchargée pour chaque Pokémon.
-- `agents_results/couleurs_vibe_pokemon_donnees.parquet` : mêmes données, avec une colonne `couleurs` contenant jusqu'à cinq couleurs RGB pour le type de chaque ligne. Une palette peut être plus courte si les images ne fournissent pas suffisamment de couleurs distinctes.
-
 ## Agents et utilité
 
 Les définitions des agents et leurs outils limités sont dans `.vibe/agents/`.
@@ -46,6 +15,22 @@ Les définitions des agents et leurs outils limités sont dans `.vibe/agents/`.
 | `developeur` | Crée l'interface Streamlit à partir du Parquet enrichi. |
 
 L'agent principal, configuré dans `.vibe/config.toml`, coordonne le workflow. Ses outils d'écriture sont désactivés dans cette configuration : les changements de code et la production des données sont délégués aux sous-agents.
+
+## Architecture et flux de données
+Ordre d'exécution : **scrapeur → analyseur → développeur**. Chaque étape commence lorsque les fichiers de sortie de l'étape précédente sont disponibles.
+
+| Étape | Agent et script intermédiaire | Entrées | Sorties |
+|---|---|---|---|---|
+| Collecter et extraire | `scrapeur.toml` → `agents_code/scrape.py` | Page du Pokédex et fiches individuelles | `agents_results/vibe_all_content.txt`, `agents_results/vibe_pokemon_donnees.parquet`, images `.png` locales |
+| Analyser les couleurs | `analyseur.toml` → `agents_code/analyse.py` | Parquet Pokémon et images locales | `agents_results/couleurs_vibe_pokemon_donnees.parquet` |
+| Construire l'interface | `developeur.toml` → `agents_code/develop.py` | Parquet enrichi et images locales | Application Streamlit |
+
+### Fichiers de données attendus
+
+- `agents_results/vibe_all_content.txt` : copie locale du HTML de la page principale.
+- `agents_results/vibe_pokemon_donnees.parquet` : colonnes `nom`, `type`, `image`; `image` contient le chemin local. La sélection porte sur les 100 premiers Pokémon distincts, et les types multiples sont séparés pour obtenir une ligne par couple Pokémon-type.
+- `agents_results/<slug_pokemon>.png` : illustration principale téléchargée pour chaque Pokémon.
+- `agents_results/couleurs_vibe_pokemon_donnees.parquet` : mêmes données, avec une colonne `couleurs` contenant jusqu'à cinq couleurs RGB pour le type de chaque ligne. Une palette peut être plus courte si les images ne fournissent pas suffisamment de couleurs distinctes.
 
 ## Skills et utilité
 
