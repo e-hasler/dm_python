@@ -40,7 +40,7 @@ Ordre d'exécution : **scrapeur → analyseur → développeur**. Chaque étape 
 Les définitions des agents et leurs outils limités sont dans `.vibe/agents/`.
 
 | Agent | Utilité |
-|---|---|---|
+|---|---|
 | `scrapeur` | Récupère la page principale, extrait les 100 premiers Pokémon distincts, consulte leurs fiches, télécharge les images et crée le premier DataFrame. |
 | `analyseur` | Lit le Parquet et les images locales, puis calcule les couleurs principales par type. | 
 | `developeur` | Crée l'interface Streamlit à partir du Parquet enrichi. |
@@ -86,3 +86,4 @@ J'ai fait à la main les configurations des sous-agents scrapeur.toml et analyse
 - faire le sous-agent developeur.toml (j'ai vérifié et approuvé ce qu'il contenait, et y ait apporté des améliorations en fonctions des resultats de mes tests) ;
 - les fichiers SKILL.md en n'y intégrant les fonctions utilisées dans `dm_python_s1.ipynb`.
 - corriger les incohérences des chemins ou commandes autorisées dans les .toml (pour s'assurer que les sous-agents ne bloquent pas à cause de fautes de frappes).
+- faire ce README :P
