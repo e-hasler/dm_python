@@ -39,11 +39,11 @@ Ordre d'exécution : **scrapeur → analyseur → développeur**. Chaque étape 
 
 Les définitions des agents et leurs outils limités sont dans `.vibe/agents/`.
 
-| Agent | Responsabilité | Limites et résultat vérifiable |
+| Agent | Utilité |
 |---|---|---|
-| `scrapeur` | Récupère la page principale, extrait les 100 premiers Pokémon distincts, consulte leurs fiches, télécharge les images et crée le premier DataFrame. | Respecte les règles du site et la pause de deux secondes. Produit le HTML, les images locales et le Parquet d'entrée. |
-| `analyseur` | Lit le Parquet et les images locales, puis calcule les couleurs principales par type. | Ne fait aucune requête web et ne modifie pas les données sources. Produit le Parquet enrichi. |
-| `developeur` | Crée l'interface Streamlit à partir du Parquet enrichi. | Ne scrape pas et ne modifie pas les Parquet. Affiche la roue, le type tiré, sa palette et les Pokémon correspondants. |
+| `scrapeur` | Récupère la page principale, extrait les 100 premiers Pokémon distincts, consulte leurs fiches, télécharge les images et crée le premier DataFrame. |
+| `analyseur` | Lit le Parquet et les images locales, puis calcule les couleurs principales par type. | 
+| `developeur` | Crée l'interface Streamlit à partir du Parquet enrichi. |
 
 L'agent principal, configuré dans `.vibe/config.toml`, coordonne le workflow. Ses outils d'écriture sont désactivés dans cette configuration : les changements de code et la production des données sont délégués aux sous-agents.
 
@@ -74,12 +74,15 @@ uv run agents_code/analyse.py
 uv run streamlit run agents_code/develop.py
 ```
 
-Le premier script peut faire de nombreuses requêtes. Il doit attendre **deux secondes entre les requêtes** au site et réutiliser les images déjà présentes. Pour l'usage normal, déléguer les étapes aux agents décrits dans `.vibe/agents/`.
-
-## État actuel des données
-
-Après la correction du scrapeur, le fichier d'entrée contient 100 Pokémon distincts sur 148 lignes, avec 16 types normalisés. Par exemple, Bulbasaur apparaît sur deux lignes (`Grass` et `Poison`). Le fichier enrichi contient les quatre colonnes attendues et cinq couleurs pour chaque type dans cet échantillon.
+Le premier script peut faire de nombreuses requêtes. Il doit attendre **deux secondes entre les requêtes** au site et réutiliser les images déjà présentes.
 
 ## Technologies
 
 Python, `requests`, BeautifulSoup, Pandas, NumPy, Pillow (PIL) et Streamlit. Utiliser `uv run`, `uv add` ou `uv pip` pour exécuter Python et gérer les dépendances; ne pas lancer `python` ou `pip` seuls.
+
+## Utilisation de l'IA
+
+J'ai fait à la main les configurations des sous-agents scrapeur.toml et analyseur.toml et le fichier AGENTS.md. J'ai ensuite demandé à copilot de :
+- faire le sous-agent developeur.toml (j'ai vérifié et approuvé ce qu'il contenait, et y ait apporté des améliorations en fonctions des resultats de mes tests) ;
+- les fichiers SKILL.md en n'y intégrant les fonctions utilisées dans `dm_python_s1.ipynb`.
+- corriger les incohérences des chemins ou commandes autorisées dans les .toml (pour s'assurer que les sous-agents ne bloquent pas à cause de fautes de frappes).
