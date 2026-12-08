@@ -84,6 +84,6 @@ Python, `requests`, BeautifulSoup, Pandas, NumPy, Pillow (PIL) et Streamlit. Uti
 
 J'ai fait à la main les configurations des sous-agents scrapeur.toml et analyseur.toml et le fichier AGENTS.md. J'ai ensuite demandé à copilot de :
 - faire le sous-agent developeur.toml (j'ai vérifié et approuvé ce qu'il contenait, et y ait apporté des améliorations en fonctions des resultats de mes tests) ;
-- les fichiers SKILL.md en n'y intégrant les fonctions utilisées dans `dm_python_s1.ipynb`.
+- les fichiers SKILL.md en y intégrant les fonctions utilisées dans `dm_python_s1.ipynb`.
 - corriger les incohérences des chemins ou commandes autorisées dans les .toml (pour s'assurer que les sous-agents ne bloquent pas à cause de fautes de frappes).
 - faire ce README :P
